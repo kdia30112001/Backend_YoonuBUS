@@ -1,0 +1,43 @@
+server:
+  port: 1903       # ✔ port correct du bus-service
+#  servlet:
+#    context-path: /bus-service
+
+spring:
+  application:
+    name: bus-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bus_db
+    username: postgres
+    password: lucifer
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:1900/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    enabled: true

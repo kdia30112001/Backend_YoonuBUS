@@ -1,0 +1,30 @@
+server:
+  port: 1904
+  servlet:
+    context-path: /itineraires-service
+
+spring:
+  application:
+    name: itineraires-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/itineraires_db
+    username: postgres
+    password: lucifer
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:1900/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
